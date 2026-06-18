@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+<title>KOLLITA & LUNITA</title>
+
+<script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Dancing+Script:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background: #c0c9d4;
+min-height: 100vh;
+padding:10px;
+}
+
+.container{
+max-width:480px;
+margin:auto;
+width:100%;
+}
+
+.panel{
+background: rgba(255, 255, 255, 0.85);
+backdrop-filter: blur(10px);
+padding:12px;
+border-radius:16px;
+margin-bottom:15px;
+border: 1px solid rgba(255,255,255,0.3);
+box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+/* FILA 1 - Empresa, Operación y Botón Config */
+.fila1{
+display:grid;
+grid-template-columns: 0.7fr 1fr auto;
+gap:8px;
+align-items:center;
+margin-bottom:8px;
+}
+
+.fila1 .field{
+margin-bottom:0;
+}
+
+.fila1 .field label{
+display:block;
+font-size:11px;
+font-weight:700;
+margin-bottom:2px;
+color:#374151;
+}
+
+.fila1 .field input,
+.fila1 .field select{
+width:100%;
+height:36px;
+background:white;
+border: 2px solid #d1d5db;
+border-radius:8px;
+padding:0 10px;
+color:#111827;
+font-size:13px;
+transition: border-color 0.3s;
+}
+
+.fila1 .field input:focus,
+.fila1 .field select:focus{
+outline: none;
+border-color: #f59e0b;
+box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.1);
+}
+
+/* Contenedor de Operación con referencia */
+.operacion-wrapper{
+display:flex;
+gap:6px;
+align-items:center;
+}
+
+.operacion-wrapper select{
+flex:1;
+}
+
+.ref-tc{
+font-size:13px;
+font-weight:800;
+color:#f59e0b;
+background:#1f2937;
+padding:2px 8px;
+border-radius:6px;
+white-space:nowrap;
+min-width:60px;
+text-align:center;
+height:36px;
+display:flex;
+align-items:center;
+justify-content:center;
+border: 2px solid #f59e0b;
+}
+
+/* Botón Configuración */
+#btnConfig{
+background:#374151;
+color:white;
+border:none;
+border-radius:8px;
+width:38px;
+height:36px;
+cursor:pointer;
+font-size:16px;
+transition: all 0.3s;
+display:flex;
+align-items:center;
+justify-content:center;
+}
+
+#btnConfig:hover{
+background:#f59e0b;
+transform:rotate(90deg);
+}
+
+/* Panel de Configuración desplegable */
+.config-panel{
+max-height:0;
+overflow:hidden;
+transition: max-height 0.4s ease, opacity 0.3s ease, padding 0.3s ease;
+opacity:0;
+padding:0 5px;
+}
+
+.config-panel.abierto{
+max-height:500px;
+opacity:1;
+padding:8px 5px 5px 5px;
+}
+
+.config-panel .field{
+margin-bottom:6px;
+}
+
+.config-panel .field label{
+display:block;
+font-size:11px;
+font-weight:700;
+margin-bottom:2px;
+color:#374151;
+}
+
+.config-panel .field input{
+width:100%;
+height:36px;
+background:white;
+border: 2px solid #d1d5db;
+border-radius:8px;
+padding:0 10px;
+color:#111827;
+font-size:13px;
+transition: border-color 0.3s;
+}
+
+.config-panel .field input:focus{
+outline: none;
+border-color: #f59e0b;
+box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.1);
+}
+
+.config-panel .grid-config{
+display:grid;
+grid-template-columns: 1fr 1fr;
+gap:8px;
+}
+
+/* FILA 2 - Deposita y Recibe */
+.fila2{
+display:grid;
+grid-template-columns: 1fr 1fr;
+gap:8px;
+}
+
+.fila2 .field{
+margin-bottom:0;
+}
+
+.fila2 .field label{
+display:block;
+font-size:11px;
+font-weight:700;
+margin-bottom:2px;
+color:#374151;
+}
+
+.fila2 .field input{
+width:100%;
+height:42px;
+background:white;
+border: 2px solid #d1d5db;
+border-radius:8px;
+padding:0 12px;
+color:#111827;
+font-size:16px;
+font-weight:700;
+transition: border-color 0.3s;
+}
+
+.fila2 .field input:focus{
+outline: none;
+border-color: #f59e0b;
+box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.1);
+}
+
+/* Etiquetas de moneda en los campos */
+.moneda-label{
+font-size:11px;
+font-weight:700;
+color:#6b7280;
+margin-left:3px;
+}
+
+.buttons{
+display:flex;
+gap:8px;
+margin-top:10px;
+}
+
+.buttons button{
+flex:1;
+height:40px;
+border:none;
+border-radius:10px;
+font-weight:700;
+font-size:13px;
+cursor:pointer;
+transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.buttons button:active{
+transform: scale(0.96);
+}
+
+#btnLimpiar{
+background:#9ca3af;
+color:white;
+}
+
+#btnGuardar{
+background:#f59e0b;
+color:black;
+}
+
+/* ==================== */
+/* TARJETA - RESPONSIVE */
+/* ==================== */
+
+.card{
+background:white;
+border-radius:20px;
+overflow:hidden;
+box-shadow:0 8px 30px rgba(0,0,0,.15);
+width:100%;
+max-width:480px;
+margin:0 auto;
+}
+
+.header{
+padding:14px 16px 10px;
+text-align:center;
+position:relative;
+overflow:hidden;
+}
+
+#tituloEmpresa{
+font-size:20px;
+font-weight:900;
+letter-spacing:1px;
+position:relative;
+z-index:2;
+}
+
+#subtituloEmpresa{
+font-size:16px;
+margin-top:1px;
+font-weight:600;
+position:relative;
+z-index:2;
+}
+
+.fila-fecha-tc{
+display:flex;
+justify-content:center;
+align-items:center;
+gap:12px;
+margin-top:4px;
+position:relative;
+z-index:2;
+flex-wrap:wrap;
+}
+
+.fecha-text{
+font-size:15px;
+font-weight:800;
+}
+
+.currency{
+text-align:center;
+padding:10px 8px;
+font-size:15px;
+font-weight:800;
+letter-spacing:0.5px;
+}
+
+/* ESTILO VERTICAL (KOLLITA Y LUNITA) */
+.content-vertical{
+padding:12px 16px 16px;
+text-align:center;
+background:white;
+}
+
+.content-vertical .label{
+font-size:12px;
+text-transform:uppercase;
+color:#6b7280;
+font-weight:700;
+letter-spacing:1px;
+}
+
+.content-vertical .valor-row{
+display:flex;
+align-items:center;
+justify-content:center;
+gap:6px;
+margin:1px 0 0;
+}
+
+.content-vertical .send{
+font-size:32px;
+font-weight:900;
+color:#111111;
+}
+
+.content-vertical .moneda-send{
+font-size:20px;
+font-weight:700;
+color:#6b7280;
+}
+
+.content-vertical .arrow{
+font-size:24px;
+margin:0px 0;
+line-height:1.1;
+}
+
+.content-vertical .receive{
+font-size:40px;
+font-weight:900;
+margin-top:0px;
+}
+
+.content-vertical .moneda-receive{
+font-size:22px;
+font-weight:700;
+color:#6b7280;
+}
+
+.footer{
+padding:10px 16px;
+display:flex;
+justify-content:space-between;
+border-top:2px solid #e5e7eb;
+color:#6b7280;
+font-weight:700;
+font-size:13px;
+background:white;
+flex-wrap:wrap;
+gap:4px;
+}
+
+.footer #tcVista{
+font-size:16px;
+font-weight:800;
+color:#111827;
+}
+
+/* ==================== */
+/* ESTILOS POR EMPRESA */
+/* ==================== */
+
+/* KOLLITA */
+.kollita .header{ background:#111111; }
+.kollita #tituloEmpresa{ color:#D4AF37; }
+.kollita .fecha-text{ color:white; }
+.kollita .currency{ background:#32DEED; color:#111111; }
+.kollita .arrow{ color:#32DEED; }
+.kollita .receive{ color:#32DEED; }
+
+/* LUNITA */
+.lunita .header{ background:#0E2147; }
+.lunita #tituloEmpresa{ color:#D6E6A1; }
+.lunita #subtituloEmpresa{ color:#D6E6A1; font-family:'Dancing Script',cursive; font-size:20px; font-weight:700; }
+.lunita .fecha-text{ color:white; }
+.lunita .currency{ background:#314C82; color:white; }
+.lunita .arrow{ color:#314C82; }
+.lunita .receive{ color:#314C82; }
+
+/* ==================== */
+/* RESPONSIVE EXTRA */
+/* ==================== */
+
+@media (max-width: 400px){
+    .fila1{
+        grid-template-columns: 0.6fr 1fr auto;
+        gap:6px;
+    }
+    .fila1 .field select,
+    .fila1 .field input{
+        font-size:12px;
+        height:32px;
+    }
+    .ref-tc{
+        font-size:11px;
+        min-width:50px;
+        height:32px;
+    }
+    #btnConfig{
+        width:32px;
+        height:32px;
+        font-size:14px;
+    }
+    .fila2 .field input{
+        height:38px;
+        font-size:14px;
+    }
+    .content-vertical .send{
+        font-size:28px;
+    }
+    .content-vertical .receive{
+        font-size:34px;
+    }
+    .content-vertical .moneda-send{
+        font-size:16px;
+    }
+    .content-vertical .moneda-receive{
+        font-size:18px;
+    }
+    #tituloEmpresa{
+        font-size:17px;
+    }
+    .fecha-text{
+        font-size:13px;
+    }
+    .currency{
+        font-size:13px;
+        padding:8px 6px;
+    }
+    .footer{
+        font-size:11px;
+        padding:8px 12px;
+    }
+    .footer #tcVista{
+        font-size:14px;
+    }
+}
+
+@media (max-width: 360px){
+    .fila1{
+        grid-template-columns: 1fr;
+        gap:6px;
+    }
+    .fila1 .field{
+        width:100%;
+    }
+    .operacion-wrapper{
+        width:100%;
+    }
+    .fila2{
+        grid-template-columns: 1fr;
+        gap:6px;
+    }
+    .config-panel .grid-config{
+        grid-template-columns: 1fr;
+    }
+    .buttons{
+        flex-direction:column;
+    }
+}
+
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="panel">
+
+<!-- FILA 1: Empresa + Operación + Botón Config -->
+<div class="fila1">
+    <div class="field">
+        <label>EMPRESA</label>
+        <select id="empresa">
+            <option value="kollita">KOLLITA</option>
+            <option value="lunita">LUNITA</option>
+        </select>
+    </div>
+    <div class="field">
+        <label>OPERACIÓN</label>
+        <div class="operacion-wrapper">
+            <select id="operacion">
+                <option value="bs_soles">BS → SOLES</option>
+                <option value="soles_bs">SOLES → BS</option>
+            </select>
+            <span id="refTc" class="ref-tc">T/C 0.00</span>
+        </div>
+    </div>
+    <button id="btnConfig">⚙️</button>
+</div>
+
+<!-- PANEL DE CONFIGURACIÓN DESPLEGABLE -->
+<div id="configPanel" class="config-panel">
+    <div class="grid-config">
+        <div class="field">
+            <label>TC BS → SOLES</label>
+            <input type="number" id="tcBsSoles" value="2.92" step="0.01">
+        </div>
+        <div class="field">
+            <label>TC SOLES → BS</label>
+            <input type="number" id="tcSolesBs" value="2.76" step="0.01">
+        </div>
+        <div class="field">
+            <label>AJUSTE +</label>
+            <input type="number" id="ajusteMas" value="0.03" step="0.01">
+        </div>
+        <div class="field">
+            <label>AJUSTE -</label>
+            <input type="number" id="ajusteMenos" value="0.03" step="0.01">
+        </div>
+    </div>
+</div>
+
+<!-- FILA 2: Deposita + Recibe -->
+<div class="fila2">
+    <div class="field">
+        <label id="labelDeposita">DEPOSITA <span class="moneda-label" id="monedaDeposita">(BS)</span></label>
+        <input type="number" id="depositar">
+    </div>
+    <div class="field">
+        <label id="labelRecibe">RECIBE <span class="moneda-label" id="monedaRecibe">(SOLES)</span></label>
+        <input type="number" id="recibe">
+    </div>
+</div>
+
+<div class="buttons">
+    <button id="btnLimpiar">LIMPIAR</button>
+    <button id="btnGuardar">📸 GUARDAR</button>
+</div>
+
+</div>
+
+<div id="tarjeta" class="card kollita">
+
+<div class="header">
+
+<div id="tituloEmpresa">
+CAMBIOS KOLLITA EXPRESS
+</div>
+
+<div id="subtituloEmpresa"></div>
+
+<div id="filaFechaTc" class="fila-fecha-tc">
+    <span id="fechaText" class="fecha-text">17 JUN 2026</span>
+</div>
+
+</div>
+
+<div id="barraOperacion" class="currency">
+SOLES → BOLIVIANOS
+</div>
+
+<!-- CONTENIDO VERTICAL -->
+<div id="contenidoVertical" class="content-vertical">
+
+<div class="label" id="labelDepositaVertical">Deposita</div>
+
+<div class="valor-row">
+    <span id="enviaVista" class="send">0.00</span>
+    <span id="monedaSendVertical" class="moneda-send">BS</span>
+</div>
+
+<div class="arrow" id="flechaVertical">↓</div>
+
+<div class="label" id="labelRecibeVertical">Recibe</div>
+
+<div class="valor-row">
+    <span id="recibeVistaVertical" class="receive">0.00</span>
+    <span id="monedaRecibeVertical" class="moneda-receive">SOLES</span>
+</div>
+
+</div>
+
+<div class="footer">
+
+<span id="tcVista">T/C 0.00</span>
+
+<span>⏱ VIGENCIA 15 min</span>
+
+</div>
+
+</div>
+
+</div>
+<script>
+
+const empresa = document.getElementById("empresa");
+const operacion = document.getElementById("operacion");
+
+const tcBsSoles = document.getElementById("tcBsSoles");
+const tcSolesBs = document.getElementById("tcSolesBs");
+
+const ajusteMas = document.getElementById("ajusteMas");
+const ajusteMenos = document.getElementById("ajusteMenos");
+
+const depositar = document.getElementById("depositar");
+const recibe = document.getElementById("recibe");
+
+const tarjeta = document.getElementById("tarjeta");
+
+const tituloEmpresa = document.getElementById("tituloEmpresa");
+const subtituloEmpresa = document.getElementById("subtituloEmpresa");
+
+const barraOperacion = document.getElementById("barraOperacion");
+
+const enviaVista = document.getElementById("enviaVista");
+const recibeVistaVertical = document.getElementById("recibeVistaVertical");
+const tcVista = document.getElementById("tcVista");
+const refTc = document.getElementById("refTc");
+const fechaText = document.getElementById("fechaText");
+
+// Monedas verticales
+const monedaSendVertical = document.getElementById("monedaSendVertical");
+const monedaRecibeVertical = document.getElementById("monedaRecibeVertical");
+
+const labelDepositaVertical = document.getElementById("labelDepositaVertical");
+const labelRecibeVertical = document.getElementById("labelRecibeVertical");
+
+const contenidoVertical = document.getElementById("contenidoVertical");
+const flechaVertical = document.getElementById("flechaVertical");
+
+const monedaDeposita = document.getElementById("monedaDeposita");
+const monedaRecibe = document.getElementById("monedaRecibe");
+
+const btnConfig = document.getElementById("btnConfig");
+const configPanel = document.getElementById("configPanel");
+
+let configAbierto = false;
+let ultimoCampo = "depositar";
+
+function formato(n){
+return Number(n).toFixed(2);
+}
+
+// Actualizar etiquetas de moneda
+function actualizarMonedas(){
+    if(operacion.value === "bs_soles"){
+        // BS → SOLES
+        monedaDeposita.textContent = "(BS)";
+        monedaRecibe.textContent = "(SOLES)";
+        monedaSendVertical.textContent = "BS";
+        monedaRecibeVertical.textContent = "SOLES";
+    } else {
+        // SOLES → BS
+        monedaDeposita.textContent = "(SOLES)";
+        monedaRecibe.textContent = "(BS)";
+        monedaSendVertical.textContent = "SOLES";
+        monedaRecibeVertical.textContent = "BS";
+    }
+}
+
+// Obtener el T/C con ajustes
+function getTcMostrado(){
+    let tc = 0;
+    if(operacion.value === "bs_soles"){
+        tc = parseFloat(tcBsSoles.value||0);
+        let aj = parseFloat(ajusteMas.value||0);
+        return tc + aj;
+    } else {
+        tc = parseFloat(tcSolesBs.value||0);
+        let aj = parseFloat(ajusteMenos.value||0);
+        return tc - aj;
+    }
+}
+
+// Toggle del panel de configuración
+btnConfig.addEventListener("click", function(){
+    configAbierto = !configAbierto;
+    if(configAbierto){
+        configPanel.classList.add("abierto");
+        btnConfig.style.background = "#f59e0b";
+        btnConfig.style.transform = "rotate(180deg)";
+    }else{
+        configPanel.classList.remove("abierto");
+        btnConfig.style.background = "#374151";
+        btnConfig.style.transform = "rotate(0deg)";
+    }
+});
+
+function actualizarFecha(){
+
+const fecha = new Date();
+
+const meses = [
+"ENE","FEB","MAR","ABR",
+"MAY","JUN","JUL","AGO",
+"SEP","OCT","NOV","DIC"
+];
+
+const fechaStr = String(fecha.getDate()).padStart(2, '0') + " " +
+meses[fecha.getMonth()] + " " +
+fecha.getFullYear();
+
+if(fechaText) fechaText.textContent = fechaStr;
+
+}
+
+function actualizarEmpresa(){
+
+if(empresa.value==="kollita"){
+
+tarjeta.className="card kollita";
+
+tituloEmpresa.innerHTML=
+"CAMBIOS KOLLITA EXPRESS";
+
+subtituloEmpresa.innerHTML="";
+
+flechaVertical.textContent = "↓";
+
+}else if(empresa.value==="lunita"){
+
+tarjeta.className="card lunita";
+
+tituloEmpresa.innerHTML=
+"CAMBIOS LUNITA";
+
+subtituloEmpresa.innerHTML=
+"dame platita";
+
+flechaVertical.textContent = "↓";
+
+}
+
+}
+
+function calcular(){
+
+let dep = parseFloat(depositar.value || 0);
+let rec = parseFloat(recibe.value || 0);
+let tcMostrado = getTcMostrado();
+
+if(operacion.value==="bs_soles"){
+
+barraOperacion.innerHTML = "BOLIVIANOS → SOLES";
+
+if(ultimoCampo==="depositar"){
+    rec = dep / tcMostrado;
+    recibe.value = rec ? formato(rec) : "";
+}else{
+    dep = rec * tcMostrado;
+    depositar.value = dep ? formato(dep) : "";
+}
+
+}else{
+
+barraOperacion.innerHTML = "SOLES → BOLIVIANOS";
+
+if(ultimoCampo==="depositar"){
+    rec = dep * tcMostrado;
+    recibe.value = rec ? formato(rec) : "";
+}else{
+    dep = rec / tcMostrado;
+    depositar.value = dep ? formato(dep) : "";
+}
+
+}
+
+// Actualizar vista vertical
+enviaVista.innerHTML = depositar.value || "0.00";
+recibeVistaVertical.innerHTML = recibe.value || "0.00";
+
+// Actualizar T/C en el footer
+tcVista.innerHTML = "T/C " + formato(tcMostrado);
+
+// Actualizar T/C en el panel
+refTc.innerHTML = "T/C " + formato(tcMostrado);
+
+actualizarMonedas();
+
+}
+
+depositar.addEventListener("input",()=>{
+ultimoCampo="depositar";
+calcular();
+});
+
+recibe.addEventListener("input",()=>{
+ultimoCampo="recibe";
+calcular();
+});
+
+[empresa, operacion, tcBsSoles, tcSolesBs, ajusteMas, ajusteMenos].forEach(item=>{
+item.addEventListener("input", calcular);
+item.addEventListener("change", calcular);
+});
+
+operacion.addEventListener("change", function(){
+    actualizarMonedas();
+});
+
+document.getElementById("btnLimpiar").addEventListener("click",()=>{
+depositar.value="";
+recibe.value="";
+enviaVista.innerHTML="0.00";
+recibeVistaVertical.innerHTML="0.00";
+});
+
+document.getElementById("btnGuardar").addEventListener("click",()=>{
+html2canvas(document.getElementById("tarjeta"),{
+scale:3,
+backgroundColor:null,
+useCORS: true,
+logging: false,
+width: document.getElementById("tarjeta").offsetWidth,
+height: document.getElementById("tarjeta").offsetHeight
+}).then(canvas=>{
+const link = document.createElement("a");
+const empresaActual = empresa.value;
+let nombreArchivo = "cotizacion.png";
+if(empresaActual === "kollita") nombreArchivo = "cotizacion_kollita.png";
+else if(empresaActual === "lunita") nombreArchivo = "cotizacion_lunita.png";
+link.download = nombreArchivo;
+link.href = canvas.toDataURL();
+link.click();
+});
+});
+
+function guardarDatos(){
+localStorage.setItem("empresa", empresa.value);
+localStorage.setItem("tcBsSoles", tcBsSoles.value);
+localStorage.setItem("tcSolesBs", tcSolesBs.value);
+localStorage.setItem("ajusteMas", ajusteMas.value);
+localStorage.setItem("ajusteMenos", ajusteMenos.value);
+localStorage.setItem("operacion", operacion.value);
+}
+
+[empresa, operacion, tcBsSoles, tcSolesBs, ajusteMas, ajusteMenos].forEach(item=>{
+item.addEventListener("input", guardarDatos);
+item.addEventListener("change", guardarDatos);
+});
+
+// Guardar TC automáticamente
+function guardarTcAutomatically(){
+localStorage.setItem("tcBsSoles", tcBsSoles.value);
+localStorage.setItem("tcSolesBs", tcSolesBs.value);
+localStorage.setItem("ajusteMas", ajusteMas.value);
+localStorage.setItem("ajusteMenos", ajusteMenos.value);
+}
+
+tcBsSoles.addEventListener("input", guardarTcAutomatically);
+tcSolesBs.addEventListener("input", guardarTcAutomatically);
+ajusteMas.addEventListener("input", guardarTcAutomatically);
+ajusteMenos.addEventListener("input", guardarTcAutomatically);
+
+window.onload=()=>{
+empresa.value = localStorage.getItem("empresa") || "kollita";
+tcBsSoles.value = localStorage.getItem("tcBsSoles") || "2.92";
+tcSolesBs.value = localStorage.getItem("tcSolesBs") || "2.76";
+ajusteMas.value = localStorage.getItem("ajusteMas") || "0.03";
+ajusteMenos.value = localStorage.getItem("ajusteMenos") || "0.03";
+operacion.value = localStorage.getItem("operacion") || "soles_bs";
+
+actualizarFecha();
+actualizarEmpresa();
+actualizarMonedas();
+calcular();
+};
+
+empresa.addEventListener("change", actualizarEmpresa);
+
+</script>
+
+</body>
+</html>
